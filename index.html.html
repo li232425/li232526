@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>硅源堂｜中老年中医康养科普平台</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",system-ui,sans-serif;}
+        :root{
+            --main:#4b7c6e;
+            --light:#e8f1ee;
+            --accent:#c27c4b;
+            --text:#2c3330;
+            --gray:#777;
+            --border:#dde5e2;
+        }
+        body{background:#fff;color:var(--text);line-height:1.65;}
+        .container{max-width:1100px;margin:0 auto;padding:0 16px;}
+        header{background:var(--main);color:#fff;padding:1rem 0;box-shadow:0 2px 6px #0002;position:sticky;top:0;z-index:99;}
+        .header-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+        .logo{font-size:1.3rem;font-weight:bold;}
+        nav ul{display:flex;gap:6px;flex-wrap:wrap;list-style:none;}
+        nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:4px;font-size:0.95rem;}
+        nav a:hover{background:rgba(255,255,255,0.18);}
+        main{min-height:calc(100vh - 210px);padding:28px 0;}
+        .page{display:none;}
+        .page.active{display:block;}
+        h1{font-size:1.8rem;margin-bottom:1rem;color:var(--main);}
+        h2{font-size:1.4rem;margin:1.4rem 0 0.8rem;color:var(--main);border-left:4px solid var(--accent);padding-left:10px;}
+        h3{font-size:1.15rem;margin:1rem 0 0.6rem;}
+        p{margin-bottom:0.8rem;}
+        .card{border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px;background:#fff;box-shadow:0 1px 4px #000008;}
+        .card-title{font-weight:bold;font-size:1.1rem;margin-bottom:8px;color:var(--main);}
+        .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;}
+        .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+        .btn{display:inline-block;background:var(--main);color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;border:none;cursor:pointer;font-size:0.95rem;margin:4px;}
+        .btn:hover{opacity:0.92;}
+        .btn-outline{background:#fff;color:var(--main);border:1px solid var(--main);}
+        .btn-accent{background:var(--accent);}
+        .back-bar{margin:10px 0;}
+        .back-bar button{background:none;border:none;color:var(--main);cursor:pointer;font-size:0.95rem;text-decoration:underline;}
+        .tag{display:inline-block;background:var(--light);color:var(--main);padding:2px 8px;border-radius:12px;font-size:0.82rem;margin:2px;}
+        table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.92rem;}
+        th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;}
+        th{background:var(--light);}
+        .quiz-item{margin:14px 0;padding:12px;border:1px solid var(--border);border-radius:8px;}
+        .quiz-opt{margin:6px 0;cursor:pointer;}
+        .result-box{background:var(--light);padding:16px;border-radius:8px;margin:16px 0;}
+        footer{background:#2b3834;color:#ddd;padding:20px 0;font-size:0.85rem;margin-top:30px;}
+        footer a{color:#b8d8cf;}
+        small{color:var(--gray);}
+        pre{background:#f7f9f8;padding:10px;border-radius:6px;overflow:auto;font-size:0.85rem;}
+        @media(max-width:640px){
+            h1{font-size:1.45rem;}
+            nav ul{gap:2px;}
+            nav a{padding:4px 6px;font-size:0.86rem;}
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-inner">
+        <div class="logo">硅源堂 · 中老年中医康养</div>
+        <nav>
+            <ul>
+                <li><a href="#home" onclick="switchPage('page-home')">首页</a></li>
+                <li><a href="#lib" onclick="switchPage('page-lib')">认知库</a></li>
+                <li><a href="#quiz" onclick="switchPage('page-quiz')">辨证自测</a></li>
+                <li><a href="#plan" onclick="switchPage('page-plan')">康养方案</a></li>
+                <li><a href="#legal" onclick="switchPage('page-legal')">规范与声明</a></li>
+                <li><a href="#team" onclick="switchPage('page-team')">团队介绍</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- 首页 page-home -->
+    <div id="page-home" class="page active">
+        <h1>硅源堂｜中老年中医康养科普平台</h1>
+        <p>面向中老年群体的中医药康养科普，针对中老年人<strong>多虚、多瘀、虚实夹杂</strong>体质特点，提供食疗、起居、穴位等辅助调养参考。本项目为课程教学成果，不替代医师诊疗。</p>
+        <div class="grid-3" style="margin-top:24px;">
+            <div class="card">
+                <div class="card-title">📚 原料认知库</div>
+                <p>查看全部药食同源原料卡片，包含性味、归经、用量、注意事项、储存方式。</p>
+                <button class="btn" onclick="switchPage('page-lib')">进入认知库</button>
+            </div>
+            <div class="card">
+                <div class="card-title">🧾 辨证自测</div>
+                <p>简易问诊自测，帮助初步判别自身虚实体质倾向，跳转对应调养方案。</p>
+                <button class="btn" onclick="switchPage('page-quiz')">开始自测</button>
+            </div>
+            <div class="card">
+                <div class="card-title">🌿 康养方案</div>
+                <p>虚劳、失眠、痹痛、胃痛、便秘；证型‑表现‑食疗‑起居‑不宜人群完整参考。</p>
+                <button class="btn" onclick="switchPage('page-plan')">查看方案</button>
+            </div>
+        </div>
+        <h2>项目定位</h2>
+        <p>目标人群：中老年康养人群，大多脏腑机能减退，气血阴阳亏虚，虚实夹杂。</p>
+        <p>调养原则：顾护脾胃、调补肝肾；平和温润，缓调轻养；忌峻补猛攻。剂型包含<strong>膏剂、代茶饮、药粥</strong>三类。</p>
+        <h2>核心体质简述</h2>
+        <ul style="padding-left:20px;margin-bottom:10px;">
+            <li><strong>气虚</strong>：乏力气短，自汗，易感冒，胃口偏弱，大便偏稀</li>
+            <li><strong>阳虚</strong>：畏寒怕冷，手脚冰凉，夜尿多，腰膝冷痛，便溏</li>
+            <li><strong>阴虚</strong>：口干咽燥，潮热盗汗，心烦失眠，皮肤干，大便干结</li>
+            <li><strong>血虚</strong>：面色萎黄，头晕眼花，健忘，肢体发麻，睡眠浅</li>
+            <li><strong>血瘀</strong>：肢体刺痛，固定位置隐痛，肤色暗沉，老年斑增多</li>
+            <li><strong>痰湿</strong>：身体困重，痰多口黏，舌苔厚腻，易腹胀水肿</li>
+        </ul>
+    </div>
+
+    <!-- 认知库 page-lib -->
+    <div id="page-lib" class="page">
+        <div class="back-bar"><button onclick="switchPage('page-home')">← 返回首页</button></div>
+        <h1>原料认知库（药食同源）</h1>
+        <p>全部为国家药食同源目录品种；卡片字段：名称｜性味｜归经｜功效｜常用量｜使用注意｜储存｜出处</p>
+        <h2>补虚类</h2>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">黄精</div>
+                <p><span class="tag">甘，平</span></p>
+                <p>归经：归脾、肺、肾经</p>
+                <p>功效：补气养阴，健脾，润肺，益肾；适合中老年体虚长期调养。</p>
+                <p>常用量：9‑15g</p>
+                <p>使用注意：痰湿壅滞、腹胀便溏者慎用。</p>
+                <p>储存：密封置于阴凉干燥处，防潮防霉。</p>
+                <small>出处：《中华人民共和国药典》现行版</small>
+            </div>
+            <div class="card">
+                <div class="card-title">枸杞子</div>
+                <p><span class="tag">甘，平</span></p>
+                <p>归经：归肝、肾经</p>
+                <p>功效：滋补肝肾，益精明目，药性温和，久食不易上火。</p>
+                <p>常用量：6‑12g</p>
+                <p>使用注意：脾虚便溏者慎用。</p>
+                <p>储存：密封阴凉干燥，防闷热返潮。</p>
+                <small>出处：《中华人民共和国药典》现行版</small>
+            </div>
+            <div class="card">
+                <div class="card-title">山药</div>
+                <p><span class="tag">甘，平</span></p>
+                <p>归经：归脾、肺、肾经</p>
+                <p>功效：益气养阴，补脾肺肾，固精止带；脾肾双补，养护脾胃。</p>
+                <p>常用量：15‑30g</p>
+                <p>使用注意：湿盛中满者不宜大量单用。</p>
+                <p>储存：干燥通风，防虫。</p>
+                <small>出处：《中华人民共和国药典》现行版</small>
+            </div>
+            <div class="card">
+                <div class="card-title">黑芝麻</div>
+                <p><span class="tag">甘，平</span></p>
+                <p>归经：归肝、肾、大肠经</p>
+                <p>功效：补肝肾，益精血，润肠燥；适合膏方配伍。</p>
+                <p>常用量：9‑15g</p>
+                <p>使用注意：大便稀溏腹泻者慎用。</p>
+                <p>储存：密封避光，防油脂氧化变质。</p>
+                <small>出处：《中华人民共和国药典》现行版</small>
+            </div>
+            <div class="card">
+                <div class="card-title">大枣</div>
+                <p><span class="tag">甘，温</span></p>
+                <p>归经：归脾、胃、心经</p>
+                <p>功效：补中益气，养血安神；调和口味缓和滋补药性。</p>
+                <p>常用量：6‑15g</p>
+                <p>使用注意：痰湿较重、腹胀积滞不宜多食。</p>
+                <p>储存：阴凉干燥，防虫防霉。</p>
+                <small>出处：《中华人民共和国药典》现行版</small>
+            </div>
+        </div>
+
+        <h2>健脾类</h2>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">茯苓</div>
+                <p><span class="tag">甘、淡，平</span></p>
+                <p>归经：归心、肺、脾、肾经</p>
+                <p>功效：利水渗湿，健脾，宁心；药性平和，不易滋腻碍胃。</p>
+                <p>常用量：10‑15g</p>
+                <p>使用注意：虚寒滑精者慎用。</p>
+                <p>储存：密封置干燥处。</p>
+                <small>出处：《中华人民共和国药典》现行版</small>
+            </div>
+            <div class="card">
+                <div class="card-title">薏苡仁（炒制）</div>
+                <p><span class="tag">甘、淡，凉；炒后性平</span></p>
+                <p>归经：归脾、胃、肺经</p>
+                <p>功效：利水渗湿，健脾止泻；炒制后更适合脾胃虚寒人群。</p>
+                <p>常用量：9‑30g</p>
+                <p>使用注意：孕妇慎用。</p>
+                <p>储存：干燥密封，防虫。</p>
+                <small>出处：《中华人民共和国药典》现行版</small>
+            </div>
+            <div class="card">
+                <div class="card-title">陈皮（橘皮）</div>
+                <p><span class="tag">苦、辛，温</span></p>
+                <p>归经：归脾、肺经</p>
+                <p>功效：理气健脾，燥湿化痰；化解滋补食材壅滞腹胀。</p>
+                <p>常用量：3‑10g</p>
+                <p>使用注意：阴虚燥咳、舌少津慎用。</p>
+                <p>储存：阴凉干燥，防霉防蛀。</p>
+                <small>出处：《中华人民共和国药典》现行版</small>
+            </div>
+            <div class="card">
+                <div class="card-title">麦芽</div>
+                <p><span class="tag">甘，平</span></p>
+                <p>归经：归脾、胃经</p>
+                <p>功效：行气消食，健脾开胃；改善食欲不佳积食腹胀。</p>
+                <p>常用量：10‑15g</p>
+                <p>使用注意：哺乳期妇女不宜大量使用。</p>
+                <p>储存：通风干燥，防虫。</p>
+                <small>出处：《中华人民共和国药典》现行版</small>
+            </div>
+        </div>
+
+        <h2>通络类</h2>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">五指毛桃（南芪）</div>
+                <p><span class="tag">甘，微温</span></p>
+                <p>归经：归脾、肺、肝经</p>
+                <p>功效：益气健脾，舒筋活络，补而不燥，适合长期调养。</p>
+                <p>常用量：15‑30g</p>
+                <p>使用注意：阴虚火旺人群不宜久服。</p>
+                <p>储存：密封阴凉干燥。</p>
+                <small>出处：地方中药材标准，药食同源试点品种</small>
+            </div>
+            <div class="card">
+                <div class="card-title">牛大力</div>
+                <p><span class="tag">甘，平</span></p>
+                <p>归经：归肺、肾经</p>
+                <p>功效：补虚强筋，润肺通络；改善腰腿酸软，气血不畅。</p>
+                <p>常用量：15‑30g</p>
+                <p>使用注意：湿热实证腹胀慎用。</p>
+                <p>储存：干燥密封存放。</p>
+                <small>出处：地方中药材标准，药食同源试点品种</small>
+            </div>
+        </div>
+        <h2>剂型说明</h2>
+        <table>
+            <tr><th>剂型</th><th>优势</th><th>局限</th></tr>
+            <tr>
+                <td>膏剂</td>
+                <td>药力缓和持久；可复配多原料，温水冲服便捷</td>
+                <td>含糖偏高；脾胃极度虚弱腹泻人群慎用</td>
+            </tr>
+            <tr>
+                <td>代茶饮</td>
+                <td>冲泡简单，配方灵活，适合日常随身调养</td>
+                <td>有效成分析出有限，仅作日常保养</td>
+            </tr>
+            <tr>
+                <td>药粥</td>
+                <td>谷物养胃，脾胃吸收效率高，大众易接受</td>
+                <td>需现煮现吃，外出不便携带</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- 辨证自测 page-quiz -->
+    <div id="page-quiz" class="page">
+        <div class="back-bar"><button onclick="switchPage('page-home')">← 返回首页</button></div>
+        <h1>中老年简易辨证自测</h1>
+        <p>仅作为辅助参考，不能替代医师望闻问切；请根据自身最近身体状态选择，完成后查看体质倾向结果。</p>
+        <div id="quiz-container">
+            <div class="quiz-item">
+                <h3>Q1 是否容易疲惫，稍微活动气短乏力，易出汗，容易感冒？</h3>
+                <div class="quiz-opt"><label><input type="checkbox" value="qixu"> 是，经常出现</label></div>
+                <div class="quiz-opt"><label><input type="checkbox" value=""> 很少或没有</label></div>
+            </div>
+            <div class="quiz-item">
+                <h3>Q2 是否常年怕冷、手脚冰凉，喜欢喝热水，夜尿次数较多？</h3>
+                <div class="quiz-opt"><label><input type="checkbox" value="yangxu"> 是，经常出现</label></div>
+                <div class="quiz-opt"><label><input type="checkbox" value=""> 很少或没有</label></div>
+            </div>
+            <div class="quiz-item">
+                <h3>Q3 是否经常口干咽燥，夜里盗汗，心烦失眠，大便干结？</h3>
+                <div class="quiz-opt"><label><input type="checkbox" value="yinxu"> 是，经常出现</label></div>
+                <div class="quiz-opt"><label><input type="checkbox" value=""> 很少或没有</label></div>
+            </div>
+            <div class="quiz-item">
+                <h3>Q4 是否头晕眼花、记忆力下降，肢体发麻，睡眠浅？</h3>
+                <div class="quiz-opt"><label><input type="checkbox" value="xuexu"> 是，经常出现</label></div>
+                <div class="quiz-opt"><label><input type="checkbox" value=""> 很少或没有</label></div>
+            </div>
+            <div class="quiz-item">
+                <h3>Q5 是否身体局部固定刺痛，老年斑明显，肤色暗沉？</h3>
+                <div class="quiz-opt"><label><input type="checkbox" value="yuxue"> 是，经常出现</label></div>
+                <div class="quiz-opt"><label><input type="checkbox" value=""> 很少或没有</label></div>
+            </div>
+            <div class="quiz-item">
+                <h3>Q6 是否身体困重、痰多口黏，舌苔厚腻，容易腹胀水肿？</h3>
+                <div class="quiz-opt"><label><input type="checkbox" value="tanshi"> 是，经常出现</label></div>
+                <div class="quiz-opt"><label><input type="checkbox" value=""> 很少或没有</label></div>
+            </div>
+            <div class="quiz-item">
+                <h3>Q7 睡眠状态？</h3>
+                <div class="quiz-opt"><label><input type="checkbox" value="sleep_bad"> 入睡难 /多梦易醒</label></div>
+                <div class="quiz-opt"><label><input type="checkbox" value=""> 大体尚可</label></div>
+            </div>
+            <div class="quiz-item">
+                <h3>Q8 大便状态？</h3>
+                <div class="quiz-opt"><label><input type="checkbox" value="dabian_xi"> 经常稀溏</label></div>
+                <div class="quiz-opt"><label><input type="checkbox" value="dabian_gan"> 经常干结难解</label></div>
+                <div class="quiz-opt"><label><input type="checkbox" value=""> 基本正常</label></div>
+            </div>
+            <div class="quiz-item">
+                <h3>Q9 是否存在骨关节冷痛、肩腰腿长期不适？</h3>
+                <div class="quiz-opt"><label><input type="checkbox" value="bitong"> 是</label></div>
+                <div class="quiz-opt"><label><input type="checkbox" value=""> 否</label></div>
+            </div>
+            <div>
+                <button class="btn btn-accent" onclick="calcQuiz()">计算体质倾向</button>
+                <button class="btn btn-outline" onclick="resetQuiz()">重置选择</button>
+            </div>
+        </div>
+        <div id="quiz-result" class="result-box" style="display:none;">
+            <h3>自测结果提示</h3>
+            <div id="res-text"></div>
+            <br>
+            <button class="btn" onclick="switchPage('page-plan')">前往康养方案查看参考</button>
+        </div>
+    </div>
+
+    <!-- 康养方案 page-plan -->
+    <div id="page-plan" class="page">
+        <div class="back-bar"><button onclick="switchPage('page-home')">← 返回首页</button></div>
+        <h1>中老年康养方案参考</h1>
+        <p>包含虚劳、失眠、痹痛、胃痛、便秘；每个证型：典型表现｜舌脉｜调养方向｜食疗参考｜起居运动｜不宜人群。全部为辅助调养，不可替代药物治疗慢病。</p>
+
+        <h2>虚劳（脏腑亏损，气血阴阳虚衰）</h2>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">气虚证</div>
+                <p>典型表现：少气懒言，神疲乏力，自汗，食欲偏弱。</p>
+                <p>舌脉：舌淡苔白，脉弱。</p>
+                <p>调养方向：健脾益气，轻补元气，忌峻补。</p>
+                <p>食疗参考：黄芪山药粥；五指毛桃代茶饮。</p>
+                <p>起居运动：作息规律；八段锦、太极拳，微微出汗为度，忌大汗耗气。</p>
+                <p><strong>不宜人群</strong>：痰湿壅滞、舌苔厚腻严重者不宜单用大量补益食材；感冒发热暂停。</p>
+            </div>
+            <div class="card">
+                <div class="card-title">血虚证</div>
+                <p>典型表现：面色淡白萎黄，头晕眼花，心悸失眠，肢体发麻。</p>
+                <p>舌脉：舌淡，脉细。</p>
+                <p>调养方向：养血安神，温和通络。</p>
+                <p>食疗参考：桂圆红枣莲子羹（少量，防滋腻碍胃）。</p>
+                <p>起居运动：保证睡眠，适度散步；避免过度劳累。</p>
+                <p><strong>不宜人群</strong>：脾胃差容易腹胀积食，减少甜腻滋补；感冒暂停。</p>
+            </div>
+            <div class="card">
+                <div class="card-title">阴虚证</div>
+                <p>典型表现：五心烦热，潮热盗汗，口燥咽干，大便干结。</p>
+                <p>舌脉：舌红少津，脉细数。</p>
+                <p>调养方向：滋阴生津润燥，忌苦寒。</p>
+                <p>食疗参考：百合银耳枸杞汤、黑芝麻糊。</p>
+                <p>起居运动：不熬夜；少高温暴晒；舒缓运动。</p>
+                <p><strong>不宜人群</strong>：脾胃虚寒经常便溏慎用滋阴甜润食材；外感暂停。</p>
+            </div>
+            <div class="card">
+                <div class="card-title">阳虚证</div>
+                <p>典型表现：畏寒肢冷，面色㿠白，大便溏薄，夜尿增多。</p>
+                <p>舌脉：舌淡胖苔白，脉沉迟。</p>
+                <p>调养方向：温阳散寒，兼顾护脾胃。</p>
+                <p>食疗参考：当归生姜羊肉汤（冬季少量食用，不可频繁）。</p>
+                <p>起居运动：注重保暖；可温和艾灸足三里；适度平地活动。</p>
+                <p><strong>不宜人群</strong>：阴虚内热、容易上火者慎用；感冒发热停用。</p>
+            </div>
+        </div>
+
+        <h2>失眠（阴阳失交，神不安舍）</h2>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">心脾两虚</div>
+                <p>典型表现：多梦易醒，心悸健忘，神疲食少。</p>
+                <p>舌脉：舌淡苔薄，脉细弱。</p>
+                <p>调养方向：健脾养心安神。</p>
+                <p>食疗参考：酸枣仁百合茯苓粥。</p>
+                <p>起居：睡前一小时远离电子屏幕，温水泡脚；按揉神门、涌泉穴。</p>
+                <p><strong>不宜人群</strong>：痰湿很重、舌苔厚腻者不宜大量甜润食补。</p>
+            </div>
+            <div class="card">
+                <div class="card-title">心肾不交</div>
+                <p>典型表现：心烦不寐，头晕耳鸣，腰膝酸软。</p>
+                <p>舌脉：舌红，脉细数。</p>
+                <p>调养方向：清心滋肾。</p>
+                <p>食疗参考：少量莲子心茶搭配黑芝麻糊。</p>
+                <p>起居：泡脚引火下行，白天适度运动。</p>
+                <p><strong>不宜人群</strong>：脾胃虚寒腹泻慎用莲子心。</p>
+            </div>
+        </div>
+
+        <h2>痹痛（经络闭阻，气血不通）</h2>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">风寒湿痹（中老年多见）</div>
+                <p>典型表现：关节冷痛，遇寒加重，得温痛减。</p>
+                <p>舌脉：舌苔白腻，脉濡缓。</p>
+                <p>调养方向：祛风散寒除湿通络。</p>
+                <p>食疗参考：薏米生姜粥。</p>
+                <p>起居：居住向阳干燥，避免冷风直吹关节；艾灸局部；少爬山爬楼，平地散步。</p>
+                <p><strong>不宜人群</strong>：关节红肿热痛热痹不适合生姜、艾灸温敷。</p>
+            </div>
+            <div class="card">
+                <div class="card-title">肝肾亏虚（久痹）</div>
+                <p>典型表现：关节屈伸不利，腰膝酸软，病程久。</p>
+                <p>舌脉：舌淡，脉细。</p>
+                <p>调养方向：补肝肾强筋骨。</p>
+                <p>食疗参考：杜仲核桃猪骨汤（适度食用）。</p>
+                <p>起居：低负重运动；注意关节保暖。</p>
+                <p><strong>不宜人群</strong>：痰湿、消化弱人群不宜浓汤大量进补。</p>
+            </div>
+        </div>
+
+        <h2>胃痛（胃气郁滞，失于和降）</h2>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">脾胃虚寒</div>
+                <p>典型表现：胃痛隐隐，喜温喜按，空腹痛甚，得食痛减。</p>
+                <p>舌脉：舌淡苔白，脉虚弱或迟缓。</p>
+                <p>调养方向：温中散寒和胃。</p>
+                <p>食疗参考：生姜红枣茶；胡椒猪肚汤少量。</p>
+                <p>起居：饮食软烂温热，少食多餐；饭后顺时针摩腹。</p>
+                <p><strong>不宜人群</strong>：胃热、容易反酸口苦慎用辛辣温性食疗。</p>
+            </div>
+        </div>
+
+        <h2>便秘（大肠传导失常，中老年多见虚秘）</h2>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">气虚秘</div>
+                <p>典型表现：大便不干硬，但排便费力，努挣则汗出气短。</p>
+                <p>舌脉：舌淡苔白，脉弱。</p>
+                <p>调养方向：益气润肠。</p>
+                <p>食疗参考：黄芪火麻仁粥。</p>
+                <p>起居：晨起温水；揉腹操、提肛运动，散步促肠蠕动。</p>
+                <p><strong>不宜人群</strong>：痰湿积滞腹胀明显先化湿，不宜直接补益。</p>
+            </div>
+            <div class="card">
+                <div class="card-title">阴虚秘</div>
+                <p>典型表现：大便干结如羊屎，口干少津。</p>
+                <p>舌脉：舌红少苔，脉细。</p>
+                <p>调养方向：滋阴润肠。</p>
+                <p>食疗参考：黑芝麻糊、适量蜂蜜水。</p>
+                <p>起居：定时排便习惯，顺时针揉腹。</p>
+                <p><strong>不宜人群</strong>：糖尿病慎用蜂蜜；脾胃便溏慎用。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 规范与声明 page-legal -->
+    <div id="page-legal" class="page">
+        <div class="back-bar"><button onclick="switchPage('page-home')">← 返回首页</button></div>
+        <h1>规范与声明</h1>
+        <h2>使用禁忌说明</h2>
+        <ul style="padding-left:20px;">
+            <li>本网站全部方案<strong>只作辅助调养科普，不能替代医师诊断、药物治疗</strong>。</li>
+            <li>感冒发热、急性炎症期间暂停食疗调养方。</li>
+            <li>高血压、糖尿病、肾病等慢性病人群，使用食疗前建议咨询专业医师；糖尿病注意膏剂含糖风险。</li>
+            <li>严格规避毒性药材：附子、生半夏、生南星、马钱子、朱砂、雄黄等不纳入调养配方；禁用含马兜铃酸类药材。</li>
+            <li>遵循少量久服原则，禁止一次性大量进补。</li>
+        </ul>
+        <h2>原料储存总规则</h2>
+        <div class="card">
+            <ul style="padding-left:20px;">
+                <li>膏剂：密封冷藏保存，取用勺子无水无油，防止发霉变质。</li>
+                <li>代茶饮原料：干燥密封阴凉存放，防潮防虫。</li>
+                <li>药粥食材现煮现吃，不宜长时间存放。</li>
+            </ul>
+        </div>
+        <h2>参考资料</h2>
+        <pre>
+1.《中华人民共和国药典》现行版
+2.《中药学》 中医药院校规划教材
+3.国家卫健委《按照传统既是食品又是中药材的物质目录》
+4.硅源堂中老年康养体质分析文稿、病证康养方案初稿
+        </pre>
+    </div>
+
+    <!-- 团队介绍 page-team -->
+    <div id="page-team" class="page">
+        <div class="back-bar"><button onclick="switchPage('page-home')">← 返回首页</button></div>
+        <h1>第5组｜硅源堂中老年中医康养项目团队</h1>
+        <div class="card">
+            <h3>项目简介</h3>
+            <p>本项目为方剂与中成药课程作业，面向中老年康养群体，围绕中老年“多虚多瘀，虚实夹杂”体质，构建包含原料库、自测评估、食疗起居调养的科普网页平台。</p>
+        </div>
+        <div class="card">
+            <h3>小组角色分工（模板）</h3>
+            <ul style="padding-left:20px;">
+                <li><strong>内容组（2‑3人）</strong>：原料卡片整理，辨证文稿校对，方案文案、出处查证</li>
+                <li><strong>设计组（1‑2人）</strong>：页面视觉，素材处理</li>
+                <li><strong>技术组（1‑2人）</strong>：网页页面开发，交互、兼容性调试，打包归档</li>
+                <li><strong>统筹汇报（1人）</strong>：进度协调，分工记录，8‑10页汇报PPT，现场答辩</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>项目特色栏目（任务书要求）</h3>
+            <ol style="padding-left:22px;">
+                <li>康养人群画像：中老年多虚多瘀、虚实夹杂体质说明</li>
+                <li>症状‑辨证对照体系</li>
+                <li>食疗＋起居＋穴位综合调养方案</li>
+                <li>慢病、多重用药提示</li>
+                <li>膏、茶、粥剂型适配分级说明</li>
+            </ol>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>本网站为健康产业学院方剂与中成药课程的项目学习成果，仅用于中医药文化科普与教学展示，不构成诊疗建议，不能替代医师诊断与处方。所涉原料与配方请在专业人员指导下使用；有疾病或正在服药者，请先咨询医师或药师。</p>
+        <p>© 第5组｜硅源堂中老年中医康养项目</p>
+    </div>
+</footer>
+
+<script>
+//页面切换
+function switchPage(pageId){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+    window.scrollTo({top:0});
+}
+
+//自测逻辑
+function calcQuiz(){
+    const boxes = document.querySelectorAll('#quiz-container input[type=checkbox]:checked');
+    let tags = new Set();
+    boxes.forEach(cb=>{
+        if(cb.value) tags.add(cb.value);
+    });
+    let textLines=[];
+    if(tags.has('qixu')) textLines.push("✅ 倾向气虚：容易乏力气短自汗，可参考虚劳‑气虚证调养；进补不宜峻猛。");
+    if(tags.has('yangxu')) textLines.push("✅ 倾向阳虚：畏寒怕冷、夜尿多，可参考虚劳‑阳虚证，适度温养，忌过燥。");
+    if(tags.has('yinxu')) textLines.push("✅ 倾向阴虚：口干盗汗心烦，可参考虚劳‑阴虚证，侧重滋阴润燥。");
+    if(tags.has('xuexu')) textLines.push("✅ 倾向血虚：头晕健忘发麻，可参考虚劳‑血虚证，养血安神。");
+    if(tags.has('yuxue')) textLines.push("✅ 倾向血瘀：局部刺痛、肤色暗沉，宜温和通络活血，禁用破血猛药。");
+    if(tags.has('tanshi')) textLines.push("✅ 倾向痰湿：身体困重痰多，优先健脾化湿，甜食滋补减少摄入。");
+    if(tags.has('sleep_bad')) textLines.push("💤 睡眠欠佳：查看失眠板块方案参考。");
+    if(tags.has('bitong')) textLines.push("🦴 骨关节不适：查看痹痛板块调养方案。");
+    if(textLines.length===0){
+        textLines.push("未选中明显倾向；你的状态大致平和，以日常保养为主。");
+    }
+    textLines.push("<br><small>⚠️重要提醒：本自测仅简易参考，中医讲究望闻问切，存在基础疾病请遵从医师指导。中老年大多虚实夹杂，往往同时兼有多种倾向。</small>");
+    document.getElementById("res-text").innerHTML = textLines.join("<br>");
+    document.getElementById("quiz-result").style.display="block";
+}
+function resetQuiz(){
+    document.querySelectorAll('#quiz-container input[type=checkbox]').forEach(cb=>cb.checked=false);
+    document.getElementById("quiz-result").style.display="none";
+}
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
